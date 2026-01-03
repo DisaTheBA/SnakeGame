@@ -1,0 +1,49 @@
+This is a snake game coded using Opengl and C++ on the Codeblocks IDE.
+I chose c++ because I have more experience with the C language and the Codeblocks IDE, software design 1 was mainly C programming.
+The game contains a main.cpp file, a snake.cpp file and a snake.h header file.
+To use opengl on c++ environment, the GLUT library is used, which renders opengl functions and user inputs.
+Opengl renders graphics.
+
+In main.cpp file:
+A GLUT library consists of the gl.h 
+The glut.h header file simplifies window creation, input handling, and event management.
+To render a window efficiently the window.h header file is used which ensures compatibility with Windows systems.
+The stdlib.h header file provides standard C library functions, essential for general operations like memory management and conversions.
+The game grid is defined by COLUMNS and ROWS, both set to 40, which determine the size of the playing field. 
+FPS is set to 10, controlling the game's refresh rate. 
+CUBE_SIZE is set to 2.0f for potential obstacle rendering.
+The variable shiftDirection manages the snake's movement direction. 
+The variable gameOver indicates the game's state, and score tracks the player's points.
+The init() function clears the color buffer and sets up the initial game grid with initGrid(COLUMNS, ROWS).
+
+The main function initializes GLUT with glutInit(&argc, argv) and sets display modes.
+It creates the game window with glutCreateWindow("Simple Snake")
+Depth testing is enables with glEnable(GL_DEPTH_TEST).
+Callback functions are used for display, reshape, timer, and keyboard events listening.
+The display_callback() manages all drawing operations, Clears color and depth buffers & calls functions to draw the grid, snake, food, and cubes.
+
+The reshape_callback(int w, int h) adjusts the viewport and projection matrix to ensure the game scales correctly with the window size.
+The timer_callback(int) manages the game loop by redisplaying the scene and setting the timer for the next frame.
+The keyboard_callback(int key, int, int) handles arrow key inputs from user to change the snake's direction, ensuring it doesn't reverse.
+Checks if the game is over, displays the score, and exits if necessary.
+The snake is drawn using points/index, the food is also drawn
+the Snake Movement is controlled by the keyboard_callback, the snake moves based on the direction set by the player’s input. 
+The shiftDirection variable ensures smooth and responsive changes in direction.
+When the game is over, a message box displays the score using MessageBox(NULL, text, "GAME OVER!!", 0).
+
+In snake.cpp file:
+Variables are declared for grid size (gridX, gridY), snake length (snakeLength), food position (foodX, foodY), and game state (gameOver, score). 
+The direction of the snake's movement is managed by shiftDirection.
+The initGrid(int x, int y) function initializes the grid with specified dimensions.
+Drawing functions are used to draw, grid, food, snake and obstacles.
+For Snake Movement, is is controlled by the shiftDirection variable, the snake moves in one of four directions (up, down, left, right) based on keyboard input.
+For Collision Detection, the game ends if the snake collides with the grid boundaries, itself, or any of the obstacle cubes. 
+For Food Consumption, when the snake's head coordinates match the food's coordinates, the snake grows longer, the score increases.
+New food is placed on the grid after snake consumption.
+Random Food Placement, the random(int &x, int &y) function generates random coordinates for the food within the grid boundaries, ensuring the food does not appear on the grid edges.
+
+In snake.h file:
+It contains all the functions needed
+
+More information.
+I tried to use textures to turn the food into an apple image, however I needed to use a soil.h header file which my gnu gcc compiler struggled to pick up.
